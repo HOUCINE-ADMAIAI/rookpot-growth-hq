@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROOKPOT Growth HQ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE: salle de guerre avant un combat — court, direct, en français
+IDEA: une affiche de combat de boxe transformée en tableau de score de croissance
+PICTURE: le compteur géant d'emails avec sa jauge lime, puis la courbe d'inscriptions et sa projection
+COLOUR and TYPE: bandeau Void Black, wordmark chrome, accent Acid Light #DFFF65; Space Grotesk / Inter / IBM Plex Mono
+LAYOUT: en-tête affiche (objectif + KPI + onglets), puis panneaux calmes par onglet */
+:root{color-scheme:light dark;--bg:light-dark(#F2F0EA,#08090B);--panel:light-dark(#FFFFFF,#111215);--line:light-dark(#DAD7CE,#25272C);--ink:light-dark(#0B0C0E,#ECEDEF);--mute:light-dark(#5B5E65,#9AA0AA);--acc:light-dark(#4F6200,#DFFF65);--warn:light-dark(#A3123A,#FF7A96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h2{font:700 clamp(22px,2.6vw,30px)/1.1 'Space Grotesk',sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font:700 18px/1.3 'Space Grotesk',sans-serif;margin:0 0 12px}
+p{margin:0}
+.hero{background:#08090B;color:#ECEDEF;padding:clamp(20px,3vw,36px) max(5vw,16px) 0;position:relative}
+.hero::after{content:"";display:block;height:10px;margin:0 calc(-1*max(5vw,16px));background:repeating-conic-gradient(#ECEDEF 0 25%,#08090B 0 50%) 0 0/10px 10px;opacity:.85}
+.hin{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wm{font:700 clamp(30px,4vw,44px)/1 'Space Grotesk',sans-serif;background:linear-gradient(180deg,#fff 0%,#C9CFD8 42%,#5d636c 52%,#E9ECF1 72%,#9aa1ab 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{display:block;color:#9AA0AA;font-size:14px;margin-top:4px}
+.status{font-size:13px;color:#C9CFD8;display:flex;align-items:center;gap:8px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#DFFF65;flex:none}
+.ub{background:none;border:1px solid #C9CFD8;color:#ECEDEF;border-radius:8px;padding:4px 10px;font:500 13px Inter;cursor:pointer;min-height:32px}
+.goal{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,4vw,44px) 0 28px;align-items:end}
+.lbl{font-size:13px;color:#9AA0AA}
+.big{font:600 clamp(56px,9vw,112px)/1 'IBM Plex Mono',monospace;color:#DFFF65;margin:6px 0 16px;white-space:nowrap}
+.of{font-size:.36em;color:#C9CFD8}
+.meter{height:16px;border-radius:99px;background:#25272C;overflow:hidden}
+.meter i{display:block;height:100%;background:#DFFF65;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.proj{margin-top:12px;font-size:16px;color:#ECEDEF;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:#111215;border:1px solid #25272C;border-radius:14px;padding:14px 16px}
+.kv{font:600 clamp(22px,2.6vw,30px)/1.15 'IBM Plex Mono',monospace;margin:4px 0 2px;color:#fff;overflow-wrap:anywhere}
+.ks{font-size:13px;color:#9AA0AA}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:16px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #25272C;background:#111215;color:#C9CFD8;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer}
+.tabs button[aria-current=page]{background:#DFFF65;color:#08090B;border-color:#DFFF65}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,24px)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.lead{color:var(--mute);margin-bottom:14px;max-width:70ch}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--acc)}
+.legend .a i{background:var(--mute)}.legend .p i{background:repeating-linear-gradient(90deg,var(--acc) 0 5px,transparent 5px 9px)}
+.gl{stroke:var(--line)}.tk{fill:var(--mute);font:12px 'IBM Plex Mono',monospace}.gt{fill:var(--ink)}
+.goalL{stroke:var(--ink);stroke-dasharray:4 4;opacity:.45}.em{fill:none;stroke:var(--acc);stroke-width:3;stroke-linejoin:round}
+.ap{fill:none;stroke:var(--mute);stroke-width:2}.pj{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 6}
+.pjd{fill:var(--panel);stroke:var(--acc);stroke-width:2}.emd{fill:var(--acc)}
+form{display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);flex:1 1 130px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{resize:vertical;line-height:1.4}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#DFFF65;color:#08090B;font:700 15px 'Space Grotesk',sans-serif;cursor:pointer;flex:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:13px;color:var(--mute)}
+.warn{display:block;font-size:13px;color:var(--warn);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:500 13px Inter,sans-serif;color:var(--mute);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+th.n{font-family:Inter,sans-serif}
+td .cell{min-height:40px;padding:6px 8px}
+td input[type=number].cell{width:96px;text-align:right;font-family:'IBM Plex Mono',monospace}
+.scroll{overflow-x:auto}.scroll table{min-width:1020px}
+tr.best td{background:color-mix(in srgb,#DFFF65 16%,transparent)}
+.x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.empty{color:var(--mute);padding:16px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Inter;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;align-items:center;margin-bottom:12px}
+.bt{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bt i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.bv{grid-column:2;font-size:13px;color:var(--mute)}
+.out{font:500 15px 'IBM Plex Mono',monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.idea{display:grid;gap:8px;align-content:start}
+.idea .f{font-size:13px;color:var(--mute)}.idea .h{font:700 18px/1.3 'Space Grotesk',sans-serif}
+.idea .tx{white-space:pre-wrap;font-size:15px}.idea .c{font-size:14px;color:var(--acc);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px}.prog .meter{flex:1;background:var(--line)}
+.prog .meter i{background:var(--acc)}
+.task{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.task input{width:22px;height:22px;min-height:0;flex:none;accent-color:#9DB800}
+.task span{flex:1}.task.done span{color:var(--mute);text-decoration:line-through}
+details summary{cursor:pointer;font:700 16px 'Space Grotesk',sans-serif;min-height:44px;display:flex;align-items:center}
+.spin{color:var(--mute)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.goal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:260px}.scroll table{min-width:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font:13px Inter}.stack td:empty{display:none}td input[type=number].cell{width:100%;text-align:start}.bar{grid-template-columns:minmax(0,1fr)}.bv{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<template id="shell">
+<header class="hero">
+ <div class="hin top">
+  <div><span class="wm">ROOKPOT</span><span class="sub">Growth HQ · marketing et suivi de la Saison 1</span></div>
+  <p class="status" id="status">Connexion…</p>
+ </div>
+ <div class="hin goal">
+  <div>
+   <p class="lbl">Emails collectés avant le lancement</p>
+   <p class="big"><span id="gNow">0</span><span class="of"> / <span id="gTarget">0</span></span></p>
+   <div class="meter"><i id="gBar" style="width:0"></i></div>
+   <p class="proj" id="gProj"></p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+ <nav class="hin tabs" id="tabs" aria-label="Sections">
+  <button data-act="tab" data-v="tableau">Tableau de bord</button>
+  <button data-act="tab" data-v="contenu">Contenu</button>
+  <button data-act="tab" data-v="codes">Codes et liens</button>
+  <button data-act="tab" data-v="ia">Générateur de posts</button>
+  <button data-act="tab" data-v="checklist">Plan viral</button>
+ </nav>
+</header>
+<main>
+<section class="view band" id="v-tableau"><div class="wrap">
+ <div class="card">
+  <h2>La courbe des inscriptions</h2>
+  <p class="lead">Emails et candidatures Saison 1 jour après jour. La ligne pointillée projette le rythme des 7 derniers jours jusqu’à l’objectif.</p>
+  <div class="fig"><svg id="chart" role="img" aria-label="Courbe des emails collectés"></svg></div>
+  <div class="legend"><span><i></i>Emails</span><span class="a"><i></i>Candidatures Saison 1</span><span class="p"><i></i>Projection</span></div>
+ </div>
+ <div class="two">
+  <div class="card">
+   <h3>Saisir les chiffres du jour</h3>
+   <form id="logF">
+    <div class="row">
+     <label>Date<input type="date" name="d" required></label>
+     <label>Emails (total)<input type="number" name="emails" min="0" inputmode="numeric" required></label>
+     <label>Candidatures S1 (total)<input type="number" name="apps" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="row">
+     <label>Abonnés X<input type="number" name="x" min="0" inputmode="numeric"></label>
+     <label>Abonnés TikTok<input type="number" name="tt" min="0" inputmode="numeric"></label>
+     <label>Abonnés Instagram<input type="number" name="ig" min="0" inputmode="numeric"></label>
+     <button class="btn">Enregistrer</button>
+    </div>
+    <p class="hint">Mets les totaux, pas les nouveaux. Même date = la saisie est mise à jour.</p>
+   </form>
+  </div>
+  <div class="card">
+   <h3>Objectifs avant d’annoncer le lancement</h3>
+   <form id="goalF">
+    <div class="row">
+     <label>Emails visés<input type="number" name="emails" min="1" inputmode="numeric"></label>
+     <label>Candidatures visées<input type="number" name="apps" min="1" inputmode="numeric"></label>
+     <button class="btn ghost">Mettre à jour</button>
+    </div>
+   </form>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Historique</h3>
+  <table class="stack"><thead><tr><th>Date</th><th class="n">Emails</th><th class="n">Du jour</th><th class="n">Candidatures</th><th class="n">Abonnés</th><th></th></tr></thead><tbody id="logBody"></tbody></table>
+ </div>
+</div></section>
+
+<section class="view band" id="v-contenu" hidden><div class="wrap">
+ <div class="two">
+  <div class="card">
+   <h2>Qui ramène les inscrits ?</h2>
+   <p class="lead">Inscrits attribués par plateforme, et combien chaque millier de vues en rapporte.</p>
+   <div id="pfBars"></div>
+  </div>
+  <div class="card">
+   <h3>Ajouter un post</h3>
+   <form id="postF">
+    <div class="row">
+     <label>Date<input type="date" name="d" required></label>
+     <label>Plateforme<select name="pf" id="pfSel"></select></label>
+     <label>Statut<select name="st" id="stSel"></select></label>
+    </div>
+    <label>Hook (la première phrase)<textarea name="hook" rows="2" required></textarea><span class="warn" id="hookWarn"></span></label>
+    <div class="row"><button class="btn">Ajouter au calendrier</button></div>
+   </form>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Calendrier et performances</h3>
+  <p class="lead">Mets à jour vues, likes, partages et inscrits après 48 h. La ligne surlignée est ton meilleur post en inscrits par 1 000 vues : refais-en un dans le même style.</p>
+  <div class="chips" id="chips"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Plateforme</th><th>Hook</th><th>Statut</th><th class="n">Vues</th><th class="n">Likes</th><th class="n">Partages</th><th class="n">Inscrits</th><th class="n">Inscrits / 1k vues</th><th class="n">Engagement</th><th></th></tr></thead><tbody id="postBody"></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-codes" hidden><div class="wrap">
+ <div class="two">
+  <div class="card">
+   <h2>Lien traçable</h2>
+   <p class="lead">Un lien différent par post ou par créateur : tu sauras exactement d’où viennent les emails dans ton outil d’analytics.</p>
+   <form id="utmF">
+    <div class="row">
+     <label>Site<input name="base" value="https://rookpot.com"></label>
+     <label>Source<select name="src"><option>x</option><option>tiktok</option><option>instagram</option><option>youtube</option><option>discord</option><option>createur</option></select></label>
+    </div>
+    <div class="row">
+     <label>Campagne<input name="camp" value="saison1"></label>
+     <label>Détail (post, créateur…)<input name="cont" placeholder="video-intro"></label>
+    </div>
+    <p class="out" id="utmOut"></p>
+    <div class="acts"><button type="button" class="btn" data-act="copyutm">Copier le lien</button></div>
+   </form>
+  </div>
+  <div class="card">
+   <h3>Nouveau code d’accès anticipé</h3>
+   <form id="codeF">
+    <div class="row">
+     <label>Code<input name="code" required></label>
+     <button type="button" class="btn ghost" data-act="gencode">Générer</button>
+    </div>
+    <div class="row">
+     <label>Où il est distribué<input name="src" placeholder="Post X épinglé" required></label>
+     <label>Nombre distribué<input type="number" name="given" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="row"><button class="btn">Ajouter le code</button></div>
+   </form>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Codes distribués</h3>
+  <p class="lead">Note combien de codes ont été saisis à côté d’un email. La conversion te dit quel canal amène des gens vraiment motivés.</p>
+  <table class="stack"><thead><tr><th>Code</th><th>Source</th><th class="n">Distribués</th><th class="n">Utilisés</th><th class="n">Conversion</th><th></th></tr></thead><tbody id="codeBody"></tbody></table>
+ </div>
+</div></section>
+
+<section class="view band" id="v-ia" hidden><div class="wrap">
+ <div class="card">
+  <h2>Générateur de posts ROOKPOT</h2>
+  <p class="lead">Des hooks et scripts dans le ton affiche de combat. Les mots à risque (gagner, rendement, revenus, pari…) sont interdits au générateur et signalés s’il en glisse un.</p>
+  <form id="aiF">
+   <div class="row">
+    <label>Plateforme<select name="pf" id="aiPf"></select></label>
+    <label>Angle<select name="angle"><option>Provocation : le skill contre le hasard</option><option>Puzzle ou coup spectaculaire</option><option>Coulisses des fondateurs</option><option>Défi lancé à la communauté</option><option>Annonce d’un palier d’inscrits</option><option>Distribution de codes d’accès anticipé</option></select></label>
+    <label>Nombre d’idées<select name="n"><option>3</option><option selected>5</option><option>8</option></select></label>
+   </div>
+   <label>Contexte (facultatif)<textarea name="ctx" rows="2" placeholder="Ex. : on vient de passer 200 inscrits, je veux pousser les candidatures Saison 1"></textarea></label>
+   <div class="row"><button class="btn" id="aiBtn">Générer</button><span class="hint" id="aiMsg"></span></div>
+  </form>
+ </div>
+ <div class="ideas" id="aiOut"></div>
+</div></section>
+
+<section class="view band" id="v-checklist" hidden><div class="wrap">
+ <div class="card">
+  <h2>Plan pour partir viral</h2>
+  <div class="prog"><div class="meter"><i id="tBar" style="width:0"></i></div><span class="n" id="tPct">0 %</span></div>
+  <div id="tasks"></div>
+  <form id="taskF" style="margin-top:18px">
+   <div class="row">
+    <label style="flex:3 1 240px">Nouvelle action<input name="t" required></label>
+    <label>Phase<select name="ph" id="phSel"></select></label>
+    <button class="btn">Ajouter</button>
+   </div>
+  </form>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="card">
+  <details>
+   <summary>Données : exemples, sauvegarde, import</summary>
+   <p class="lead" id="exNote" style="margin-top:8px"></p>
+   <div class="acts" style="margin-bottom:14px"><button class="btn ghost" data-act="clearex">Supprimer les données d’exemple</button><button class="btn ghost" data-act="copyjson">Copier toutes les données</button></div>
+   <label>Coller des données copiées depuis ce tableau<textarea id="imp" rows="3"></textarea></label>
+   <div class="acts" style="margin-top:10px"><button class="btn ghost" data-act="import">Importer</button></div>
+  </details>
+ </div>
+</div></section>
+</main>
+</template>
+<div id="app"></div>
+<script type="application/json" id="state">{"v":1,"goal":{"emails":1000,"apps":300},"log":[{"d":"2026-11-20","emails":12,"apps":3,"x":140,"tt":60,"ig":30,"ex":1},{"d":"2026-11-21","emails":25,"apps":6,"x":162,"tt":95,"ig":34,"ex":1},{"d":"2026-11-22","emails":31,"apps":8,"x":170,"tt":120,"ig":37,"ex":1},{"d":"2026-11-23","emails":48,"apps":13,"x":188,"tt":210,"ig":41,"ex":1},{"d":"2026-11-24","emails":70,"apps":19,"x":215,"tt":380,"ig":52,"ex":1},{"d":"2026-11-25","emails":84,"apps":24,"x":230,"tt":410,"ig":55,"ex":1},{"d":"2026-11-26","emails":121,"apps":35,"x":262,"tt":690,"ig":71,"ex":1},{"d":"2026-11-27","emails":150,"apps":44,"x":290,"tt":840,"ig":80,"ex":1},{"d":"2026-11-28","emails":162,"apps":47,"x":301,"tt":905,"ig":84,"ex":1},{"d":"2026-11-29","emails":205,"apps":61,"x":334,"tt":1240,"ig":97,"ex":1}],"posts":[{"id":"p1","d":"2026-11-24","pf":"X","hook":"Le casino te ment. L’échiquier, jamais.","st":"Publié","views":4200,"likes":180,"shares":40,"signups":38,"ex":1},{"id":"p2","d":"2026-11-26","pf":"TikTok","hook":"Ce coup a fini le match en 4 secondes. Tu l’avais vu ?","st":"Publié","views":9800,"likes":610,"shares":95,"signups":71,"ex":1},{"id":"p3","d":"2026-11-28","pf":"Instagram","hook":"Deux joueurs. Un échiquier. Un seul repart avec le pot.","st":"Publié","views":2100,"likes":140,"shares":12,"signups":9,"ex":1},{"id":"p4","d":"2026-11-30","pf":"X","hook":"Les 50 premiers qui répondent reçoivent un code d’accès anticipé.","st":"Prêt","views":0,"likes":0,"shares":0,"signups":0,"ex":1},{"id":"p5","d":"2026-12-02","pf":"TikTok","hook":"Mat en 2. Sans moteur. Je te laisse 10 secondes.","st":"Idée","views":0,"likes":0,"shares":0,"signups":0,"ex":1}],"codes":[{"id":"c1","code":"ROOK-X01","src":"Post X épinglé","given":50,"used":41,"ex":1},{"id":"c2","code":"ROOK-TT1","src":"Bio TikTok","given":100,"used":33,"ex":1},{"id":"c3","code":"ROOK-LIVE","src":"Live d’un créateur partenaire","given":40,"used":12,"ex":1}],"tasks":[{"id":"t1","ph":"Avant lancement","t":"Même pseudo @rookpot sur X, TikTok, Instagram et YouTube","done":true},{"id":"t2","ph":"Avant lancement","t":"Lien rookpot.com traçable dans chaque bio","done":false},{"id":"t3","ph":"Avant lancement","t":"Épingler la vidéo d’intro sur X et TikTok","done":true},{"id":"t4","ph":"Avant lancement","t":"Préparer 100 codes d’accès anticipé pour X","done":false},{"id":"t5","ph":"Avant lancement","t":"Lister 30 créateurs échecs et crypto FR à contacter","done":false},{"id":"t6","ph":"Avant lancement","t":"Email de bienvenue automatique pour chaque inscrit","done":false},{"id":"t7","ph":"Semaine de lancement","t":"Une vidéo courte par jour pendant 14 jours","done":false},{"id":"t8","ph":"Semaine de lancement","t":"Live « bats un fondateur » avec des codes à la clé","done":false},{"id":"t9","ph":"Semaine de lancement","t":"Ouvrir le Discord avec un salon candidatures Saison 1","done":false},{"id":"t10","ph":"Semaine de lancement","t":"Annoncer chaque palier : 100, 250, 500, 1 000 inscrits","done":false},{"id":"t11","ph":"Boucle virale","t":"Repartager les parties spectaculaires envoyées par la communauté","done":false},{"id":"t12","ph":"Boucle virale","t":"Relancer les inscrits qui n’ont pas encore candidaté à la Saison 1","done":false},{"id":"t13","ph":"Boucle virale","t":"Doubler la cadence sur le canal n°1 du tableau de bord","done":false}]}</script>
+<script id="js">{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('fr-FR');
+const DAY=864e5,t=d=>new Date(d+'T00:00:00').getTime();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=(d,o)=>new Date(typeof d==='string'?t(d):d).toLocaleDateString('fr-FR',o||{day:'numeric',month:'short'});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const PF=['X','TikTok','Instagram','YouTube Shorts','Discord','Autre'],ST=['Idée','Prêt','Publié'],PH=['Avant lancement','Semaine de lancement','Boucle virale'];
+const BAD=['gagner','gagne','gains','revenu','rendement','passif','investi','garanti','argent facile','profit','frais','commission','parier','pari ','paris ','jouer maintenant','joue maintenant','déjà disponible'];
+const flags=s=>{const l=' '+String(s||'').toLowerCase()+' ';return BAD.filter(w=>l.includes(w)).map(w=>w.trim())};
+const LS='rookpot-growth-hq-v1';
+const HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROOKPOT Growth HQ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">';
+let S=JSON.parse($('#state').textContent),art=null,filt='Tous',aiOut=[],undoS=null,tmr=null;
+$('#app').innerHTML=$('#shell').innerHTML;
+try{const o=JSON.parse(sessionStorage.getItem(LS+'-ui')||'{}');filt=o.filt||'Tous';aiOut=Array.isArray(o.ai)?o.ai:[]}catch(e){}
+const keepUI=()=>{try{sessionStorage.setItem(LS+'-ui',JSON.stringify({filt,ai:aiOut}))}catch(e){}};
+const opts=(a,sel)=>a.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('');
+$('#pfSel').innerHTML=opts(PF);$('#stSel').innerHTML=opts(ST);$('#aiPf').innerHTML=opts(PF.slice(0,4));$('#phSel').innerHTML=opts(PH);
+
+function setStatus(m,u){$('#status').innerHTML=esc(m)+(u?' <button class="ub" data-act="undo">Annuler</button>':'')}
+function sorted(){return [...S.log].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
+const fol=e=>(+e.x||0)+(+e.tt||0)+(+e.ig||0);
+function proj(){const L=sorted();if(L.length<2)return null;const last=L[L.length-1];let f=L.find(e=>t(e.d)>=t(last.d)-7*DAY);if(f===last)f=L[L.length-2];
+ const days=Math.max(1,(t(last.d)-t(f.d))/DAY),rate=(last.emails-f.emails)/days,rem=S.goal.emails-last.emails;
+ if(rem<=0)return{rate,done:true};if(rate<=0)return{rate,date:null};return{rate,date:new Date(t(last.d)+Math.ceil(rem/rate)*DAY)}}
+
+function renderHero(){const L=sorted(),last=L[L.length-1]||{emails:0,apps:0},prev=L[L.length-2],p=proj();
+ $('#gNow').textContent=fmt(last.emails);$('#gTarget').textContent=fmt(S.goal.emails);
+ $('#gBar').style.width=Math.min(100,(last.emails||0)/(S.goal.emails||1)*100)+'%';
+ $('#gProj').textContent=!L.length?'Saisis tes premiers chiffres pour voir la projection.':p&&p.done?'Objectif atteint. Tu peux annoncer le lancement.':!p?'Ajoute une deuxième journée pour calculer le rythme.':p.date?`À ce rythme (+${fmt(Math.round(p.rate))} par jour), objectif atteint le ${fdate(p.date.getTime(),{day:'numeric',month:'long',year:'numeric'})}.`:'Aucune croissance sur 7 jours : il faut un post qui claque.';
+ const agg={};S.posts.forEach(x=>{agg[x.pf]=(agg[x.pf]||0)+(+x.signups||0)});const best=Object.entries(agg).sort((a,b)=>b[1]-a[1])[0];
+ const df=prev?fol(last)-fol(prev):null;
+ const k=[['Candidatures Saison 1',fmt(last.apps),`${last.emails?Math.round(last.apps/last.emails*100):0} % des emails · objectif ${fmt(S.goal.apps)}`],
+  ['Rythme sur 7 jours',p?'+'+fmt(Math.round(p.rate))+'/j':'—','nouveaux emails par jour'],
+  ['Abonnés réseaux',fmt(last.x!=null?fol(last):0),df==null?'X + TikTok + Instagram':(df>=0?'+':'')+fmt(df)+' depuis la saisie précédente'],
+  ['Canal n°1',best&&best[1]?best[0]:'—',best&&best[1]?fmt(best[1])+' inscrits attribués':'Renseigne les inscrits par post']];
+ $('#kpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><p class="lbl">${esc(a)}</p><p class="kv">${esc(b)}</p><p class="ks">${esc(c)}</p></div>`).join('')}
+
+function renderLog(){const L=sorted();
+ $('#logBody').innerHTML=L.length?L.map((e,i)=>({e,d:i?e.emails-L[i-1].emails:null})).reverse().map(({e,d})=>`<tr><td data-l="Date">${esc(fdate(e.d))}</td><td class="n" data-l="Emails">${fmt(e.emails)}</td><td class="n" data-l="Du jour">${d==null?'—':(d>=0?'+':'')+fmt(d)}</td><td class="n" data-l="Candidatures">${fmt(e.apps)}</td><td class="n" data-l="Abonnés">${fmt(fol(e))}</td><td data-l=""><button class="x" data-act="dellog" data-id="${esc(e.d)}" aria-label="Supprimer">×</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Aucune saisie pour l’instant.</td></tr>';
+ const g=$('#goalF');if(!g.contains(document.activeElement)){g.elements.emails.value=S.goal.emails;g.elements.apps.value=S.goal.apps}}
+
+function renderPosts(){const agg={};S.posts.forEach(p=>{const a=agg[p.pf]||(agg[p.pf]={v:0,s:0});a.v+=+p.views||0;a.s+=+p.signups||0});
+ const en=Object.entries(agg).filter(e=>e[1].v||e[1].s).sort((a,b)=>b[1].s-a[1].s),mx=Math.max(1,...en.map(e=>e[1].s));
+ $('#pfBars').innerHTML=en.length?en.map(([k,a])=>`<div class="bar"><span>${esc(k)}</span><span class="bt"><i style="width:${a.s/mx*100}%"></i></span><span class="bv">${fmt(a.s)} inscrits · ${a.v?(a.s/a.v*1000).toFixed(1).replace('.',','):'0'} par 1 000 vues · ${fmt(a.v)} vues</span></div>`).join(''):'<p class="empty">Renseigne les vues et inscrits de tes posts publiés pour comparer les canaux.</p>';
+ const cnt=s=>s==='Tous'?S.posts.length:S.posts.filter(p=>p.st===s).length;
+ $('#chips').innerHTML=['Tous',...ST].map(s=>`<button class="chip${s===filt?' on':''}" data-act="filt" data-v="${esc(s)}">${esc(s)} · ${cnt(s)}</button>`).join('');
+ const r=p=>(+p.views?(+p.signups||0)/p.views*1000:0);let bestId=null,bv=0;S.posts.forEach(p=>{if(r(p)>bv){bv=r(p);bestId=p.id}});
+ const list=S.posts.filter(p=>filt==='Tous'||p.st===filt).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+ const ed=(p,k,type)=>`<input class="cell" type="${type}" ${type==='number'?'min="0" inputmode="numeric"':''} value="${esc(p[k])}" data-edit="posts" data-id="${esc(p.id)}" data-k="${k}" aria-label="${k}">`;
+ const sel=(p,k,a)=>`<select class="cell" data-edit="posts" data-id="${esc(p.id)}" data-k="${k}" aria-label="${k}">${opts(a,p[k])}</select>`;
+ $('#postBody').innerHTML=list.length?list.map(p=>{const fl=flags(p.hook),v=+p.views||0;return `<tr class="${p.id===bestId?'best':''}"><td data-l="Date">${ed(p,'d','date')}</td><td data-l="Plateforme">${sel(p,'pf',PF)}</td><td data-l="Hook" style="min-width:240px"><textarea class="cell" rows="2" data-edit="posts" data-id="${esc(p.id)}" data-k="hook" aria-label="Hook">${esc(p.hook)}</textarea>${fl.length?`<span class="warn">Mot à risque : ${esc(fl.join(', '))}</span>`:''}</td><td data-l="Statut">${sel(p,'st',ST)}</td><td class="n" data-l="Vues">${ed(p,'views','number')}</td><td class="n" data-l="Likes">${ed(p,'likes','number')}</td><td class="n" data-l="Partages">${ed(p,'shares','number')}</td><td class="n" data-l="Inscrits">${ed(p,'signups','number')}</td><td class="n" data-l="Inscrits / 1k">${v?r(p).toFixed(1).replace('.',','):'—'}</td><td class="n" data-l="Engagement">${v?(((+p.likes||0)+(+p.shares||0))/v*100).toFixed(1).replace('.',',')+' %':'—'}</td><td data-l=""><button class="x" data-act="delpost" data-id="${esc(p.id)}" aria-label="Supprimer">×</button></td></tr>`}).join(''):'<tr><td colspan="11" class="empty">Aucun post ici. Ajoute-en un ou génère des idées.</td></tr>'}
+
+function renderCodes(){const ed=(c,k)=>`<input class="cell" type="number" min="0" inputmode="numeric" value="${esc(c[k])}" data-edit="codes" data-id="${esc(c.id)}" data-k="${k}" aria-label="${k}">`;
+ $('#codeBody').innerHTML=S.codes.length?S.codes.map(c=>`<tr><td data-l="Code" class="n" style="text-align:start">${esc(c.code)}</td><td data-l="Source">${esc(c.src)}</td><td class="n" data-l="Distribués">${ed(c,'given')}</td><td class="n" data-l="Utilisés">${ed(c,'used')}</td><td class="n" data-l="Conversion">${+c.given?Math.round((+c.used||0)/c.given*100)+' %':'—'}</td><td data-l=""><button class="x" data-act="delcode" data-id="${esc(c.id)}" aria-label="Supprimer">×</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Aucun code pour l’instant.</td></tr>'}
+
+function renderTasks(){const d=S.tasks.filter(x=>x.done).length,p=S.tasks.length?Math.round(d/S.tasks.length*100):0;$('#tBar').style.width=p+'%';$('#tPct').textContent=p+' %';
+ $('#tasks').innerHTML=PH.map(ph=>{const a=S.tasks.filter(x=>x.ph===ph);return a.length?`<h3 style="margin-top:14px">${esc(ph)}</h3>`+a.map(x=>`<div class="task${x.done?' done':''}"><input type="checkbox" ${x.done?'checked':''} data-edit="tasks" data-id="${esc(x.id)}" data-k="done" aria-label="Fait"><span>${esc(x.t)}</span><button class="x" data-act="deltask" data-id="${esc(x.id)}" aria-label="Supprimer">×</button></div>`).join(''):''}).join('')}
+
+function renderAI(){$('#aiOut').innerHTML=aiOut.map((x,i)=>{const fl=flags([x.hook,x.texte,x.cta].join(' '));return `<div class="card idea"><p class="f">${esc(x.format)}</p><p class="h">${esc(x.hook)}</p><p class="tx">${esc(x.texte)}</p><p class="c">${esc(x.cta)}</p>${fl.length?`<span class="warn">À reformuler : ${esc(fl.join(', '))}</span>`:''}<div class="acts"><button class="btn" data-act="aiadd" data-i="${i}">Ajouter au calendrier</button><button class="btn ghost" data-act="aicopy" data-i="${i}">Copier</button></div></div>`}).join('')}
+
+function utm(){const f=$('#utmF').elements,q=new URLSearchParams({utm_source:f.src.value,utm_medium:'social',utm_campaign:f.camp.value.trim()||'saison1'});if(f.cont.value.trim())q.set('utm_content',f.cont.value.trim().toLowerCase().replace(/\s+/g,'-'));$('#utmOut').textContent=(f.base.value.trim()||'https://rookpot.com')+'?'+q}
+function exNote(){const n=S.log.filter(x=>x.ex).length+S.posts.filter(x=>x.ex).length+S.codes.filter(x=>x.ex).length;$('#exNote').textContent=n?`${n} lignes d’exemple (chiffres, posts et codes inventés pour montrer l’outil) sont encore présentes. Supprime-les avant de saisir tes vrais chiffres.`:'Aucune donnée d’exemple : tout ce qui est affiché est à toi.'}
+
+function drawChart(){const s=$('#chart');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,L=sorted(),nar=W<520;
+ if(!L.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="tk">Ajoute ta première saisie pour voir la courbe</text>`;return}
+ const p=proj(),last=L[L.length-1];let x0=t(L[0].d),x1=t(last.d);const pd=p&&p.date?p.date.getTime():null,showP=pd&&pd-x1<=75*DAY;if(showP)x1=pd;if(x1<=x0)x1=x0+DAY;
+ const G=+S.goal.emails||0,ym=Math.max(G,...L.map(e=>+e.emails||0),10)*1.1,m={l:nar?40:54,r:14,t:16,b:28};
+ const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/ym*(H-m.t-m.b);
+ const path=k=>L.map((e,i)=>(i?'L':'M')+X(t(e.d)).toFixed(1)+','+Y(+e[k]||0).toFixed(1)).join('');
+ let g='';for(let i=0;i<=4;i++){const v=ym/4*i,y=Y(v).toFixed(1);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" class="gl"/><text x="${m.l-8}" y="${+y+4}" text-anchor="end" class="tk">${fmt(Math.round(v/10)*10)}</text>`}
+ const n=nar?2:5;let xs='';for(let i=0;i<=n;i++){const v=x0+(x1-x0)/n*i;xs+=`<text x="${X(v)}" y="${H-8}" text-anchor="${i===0?'start':i===n?'end':'middle'}" class="tk">${esc(fdate(v))}</text>`}
+ const area=path('emails')+`L${X(t(last.d))},${Y(0)}L${X(t(L[0].d))},${Y(0)}Z`;
+ s.innerHTML=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.25"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>${g}${G?`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(G)}" y2="${Y(G)}" class="goalL"/><text x="${m.l+8}" y="${Y(G)-7}" class="tk gt">Objectif ${fmt(G)}</text>`:''}<path d="${area}" fill="url(#ga)"/>${showP?`<path d="M${X(t(last.d))},${Y(+last.emails)}L${X(pd)},${Y(G)}" class="pj"/><circle cx="${X(pd)}" cy="${Y(G)}" r="5" class="pjd"/>`:''}<path d="${path('apps')}" class="ap"/><path d="${path('emails')}" class="em"/><circle cx="${X(t(last.d))}" cy="${Y(+last.emails)}" r="5" class="emd"/>${xs}`}
+
+function render(){renderHero();renderLog();renderPosts();renderCodes();renderTasks();exNote();drawChart()}
+function buildDoc(){const j=JSON.stringify(S).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n'+HEAD+'\n<style id="css">'+$('#css').textContent+'</style>\n</head>\n<body>\n<template id="shell">'+$('#shell').innerHTML+'</template>\n<div id="app"></div>\n<script type="application/json" id="state">'+j+'<\/script>\n<script id="js">'+$('#js').textContent+'<\/script>\n</body>\n</html>'}
+async function pub(){const a=document.activeElement;if(a&&a.closest&&a.closest('form')&&!a.dataset.edit&&document.visibilityState==='visible'){tmr=setTimeout(pub,1500);return}
+ try{await art.publish(buildDoc());setStatus('Enregistré pour toute l’équipe')}catch(e){const c=e&&e.code;if(c==='conflict')setStatus('Un coéquipier a modifié en même temps : version la plus récente chargée');else if(c==='not_granted'||c==='not_writer'){art=null;setStatus('Lecture seule : tes modifs restent dans ce navigateur')}else setStatus('Échec de l’enregistrement, réessaie')}}
+function save(u){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+ setTimeout(()=>{const a=document.activeElement,key=a&&a.dataset&&a.dataset.edit?[a.dataset.edit,a.dataset.id,a.dataset.k]:null;render();if(key){const nn=document.querySelector(`[data-edit="${key[0]}"][data-id="${key[1]}"][data-k="${key[2]}"]`);if(nn)nn.focus()}},0);
+ if(art){clearTimeout(tmr);setStatus('Enregistrement…',u);tmr=setTimeout(pub,2000)}else setStatus('Mode local : sauvegardé dans ce navigateur',u)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&tmr&&art){clearTimeout(tmr);tmr=null;pub()}});
+const snap=()=>{undoS=JSON.stringify(S)};
+async function copy(txt){try{await navigator.clipboard.writeText(txt);setStatus('Copié dans le presse-papiers')}catch(e){setStatus('Copie refusée par le navigateur : sélectionne le texte à la main')}}
+
+function setView(v){if(!$('#v-'+v))v='tableau';$$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);$$('#tabs button').forEach(b=>b.toggleAttribute('aria-current',false));const b=$(`#tabs [data-v="${v}"]`);if(b)b.setAttribute('aria-current','page');if(v==='tableau')requestAnimationFrame(drawChart)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='tab'){location.hash=b.dataset.v;setView(b.dataset.v)}
+ else if(a==='filt'){filt=b.dataset.v;keepUI();renderPosts()}
+ else if(a==='dellog'){snap();S.log=S.log.filter(x=>x.d!==id);save(true)}
+ else if(a==='delpost'){snap();S.posts=S.posts.filter(x=>x.id!==id);save(true)}
+ else if(a==='delcode'){snap();S.codes=S.codes.filter(x=>x.id!==id);save(true)}
+ else if(a==='deltask'){snap();S.tasks=S.tasks.filter(x=>x.id!==id);save(true)}
+ else if(a==='undo'&&undoS){S=JSON.parse(undoS);undoS=null;save()}
+ else if(a==='clearex'){snap();S.log=S.log.filter(x=>!x.ex);S.posts=S.posts.filter(x=>!x.ex);S.codes=S.codes.filter(x=>!x.ex);save(true)}
+ else if(a==='gencode'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='ROOK-';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];$('#codeF').elements.code.value=c}
+ else if(a==='copyutm')copy($('#utmOut').textContent);
+ else if(a==='copyjson')copy(JSON.stringify(S));
+ else if(a==='import'){try{const o=JSON.parse($('#imp').value);if(!o||!o.goal||!Array.isArray(o.log)||!Array.isArray(o.posts)||!Array.isArray(o.codes)||!Array.isArray(o.tasks))throw 0;snap();S=o;$('#imp').value='';save(true)}catch(err){setStatus('Données invalides : colle exactement ce que « Copier toutes les données » a produit')}}
+ else if(a==='aiadd'){const x=aiOut[+b.dataset.i];if(!x)return;S.posts.push({id:uid(),d:today(),pf:$('#aiF').elements.pf.value,hook:x.hook,st:'Idée',views:0,likes:0,shares:0,signups:0});b.textContent='Ajouté';b.disabled=true;save()}
+ else if(a==='aicopy'){const x=aiOut[+b.dataset.i];if(x)copy([x.hook,'',x.texte,'',x.cta].join('\n'))}});
+
+document.addEventListener('change',e=>{const el=e.target.closest('[data-edit]');if(!el)return;const it=(S[el.dataset.edit]||[]).find(x=>x.id===el.dataset.id);if(!it)return;const k=el.dataset.k;it[k]=el.type==='checkbox'?el.checked:el.type==='number'?Math.max(0,+el.value||0):el.value;save()});
+document.addEventListener('input',e=>{if(e.target.closest('#utmF'))utm();if(e.target.name==='hook'&&e.target.closest('#postF')){const f=flags(e.target.value);$('#hookWarn').textContent=f.length?'Mot à risque pour la conformité : '+f.join(', '):''}});
+
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value,num=n=>Math.max(0,+v(n)||0);
+ if(f.id==='logF'){const prev=S.log.find(x=>x.d===v('d'));const o={d:v('d'),emails:num('emails'),apps:num('apps'),x:num('x'),tt:num('tt'),ig:num('ig')};if(prev)Object.assign(prev,o,{ex:0});else S.log.push(o);save();document.activeElement.blur()}
+ else if(f.id==='goalF'){S.goal={emails:Math.max(1,num('emails')),apps:Math.max(1,num('apps'))};document.activeElement.blur();save()}
+ else if(f.id==='postF'){S.posts.push({id:uid(),d:v('d'),pf:v('pf'),st:v('st'),hook:v('hook').trim(),views:0,likes:0,shares:0,signups:0});f.elements.hook.value='';$('#hookWarn').textContent='';document.activeElement.blur();save()}
+ else if(f.id==='codeF'){S.codes.push({id:uid(),code:v('code').trim().toUpperCase(),src:v('src').trim(),given:num('given'),used:0});f.reset();document.activeElement.blur();save()}
+ else if(f.id==='taskF'){S.tasks.push({id:uid(),t:v('t').trim(),ph:v('ph'),done:false});f.elements.t.value='';document.activeElement.blur();save()}
+ else if(f.id==='aiF')gen(f)});
+
+async function gen(f){const msg=$('#aiMsg'),btn=$('#aiBtn');const sm=window.claude&&claude.use?await claude.use('sample'):null;
+ if(!sm){msg.textContent='Le générateur fonctionne une fois la page ouverte depuis claude.ai.';return}
+ const v=n=>f.elements[n].value;btn.disabled=true;msg.textContent='Génération en cours…';
+ const pr=`Tu es le directeur growth de ROOKPOT (rookpot.com), une plateforme d'échecs en ligne en duel 1 contre 1 où seul le skill compte : zéro hasard. Phase de pré-lancement : on collecte des emails et des candidatures pour la Saison 1 sur rookpot.com. Des codes d'accès anticipé sont distribués sur X et se saisissent à côté de l'email. Les 1 000 premiers joueurs auront le statut fondateur « ROOKS ».
+Style : affiche de combat de boxe, provocateur, très court, punchy, en français familier, vocabulaire des échecs (mat, roque, gambit, sacrifice…).
+Règles strictes : n'utilise JAMAIS les mots gagner, gains, revenus, rendement, passif, investissement, garanti, profit, pari, parier, frais, commission, argent facile. Ne dis jamais qu'on peut déjà jouer : on rejoint la liste ou on candidate à la Saison 1. Ne parle pas de frais. Aucun symbole religieux. Deux emojis maximum par post.
+Plateforme : ${v('pf')}. Angle : ${v('angle')}. Contexte : ${v('ctx').trim()||'aucun'}.
+Donne ${v('n')} idées de posts différentes. Réponds uniquement avec un tableau JSON, sans texte autour : [{"format":"type de post ou de vidéo, durée","hook":"la première phrase qui arrête le scroll","texte":"le post complet, ou le script plan par plan pour une vidéo","cta":"l'appel à l'action vers rookpot.com"}]`;
+ try{const r=await sm.json(pr,{modelTier:'default'});const arr=Array.isArray(r)?r:(r&&Array.isArray(r.posts)?r.posts:[]);
+  aiOut=arr.filter(x=>x&&x.hook).map(x=>({format:String(x.format||''),hook:String(x.hook),texte:String(x.texte||''),cta:String(x.cta||'')}));keepUI();renderAI();msg.textContent=aiOut.length?aiOut.length+' idées prêtes.':'Réponse vide, relance.'}
+ catch(err){const c=err&&err.code;msg.textContent=c==='not_granted'?'Accès au générateur refusé.':c==='rate_limited'?'Trop de demandes, réessaie dans une minute.':'La génération a échoué, réessaie.'}
+ finally{btn.disabled=false}}
+
+{const L=sorted(),last=L[L.length-1],lf=$('#logF').elements;lf.d.value=today();if(last){lf.emails.value=last.emails;lf.apps.value=last.apps;lf.x.value=last.x;lf.tt.value=last.tt;lf.ig.value=last.ig}$('#postF').elements.d.value=today()}
+utm();render();renderAI();setView(location.hash.slice(1));
+window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
+const ro=new ResizeObserver(()=>drawChart());ro.observe($('#chart'));
+function localMode(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);if(o&&o.goal){S=o;render()}}}catch(e){}setStatus('Mode local : sauvegardé dans ce navigateur')}
+if(window.claude&&claude.use){claude.use('artifact').then(a=>{if(a){art=a;setStatus('Partagé : chaque modif est enregistrée pour l’équipe')}else localMode()}).catch(localMode)}else localMode();
+}</script>
+</body>
+</html>
