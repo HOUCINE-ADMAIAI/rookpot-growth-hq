@@ -12,7 +12,7 @@ Tableau de bord marketing du pré-lancement de ROOKPOT (Saison 1). Un seul fichi
 
 ## Comment l'ouvrir
 
-- **En ligne** : https://houchouc.github.io/rookpot-growth-hq/
+- **En ligne** : https://houcine-admaiai.github.io/rookpot-growth-hq/
 - **En local** : double-cliquer sur `index.html` pour l'ouvrir dans le navigateur.
 
 Les données sont enregistrées dans le navigateur (localStorage). Pour les transférer, utiliser « Copier toutes les données » puis « Importer » dans le bloc *Données* en bas de page. Le générateur de posts ne fonctionne que si la page est ouverte depuis claude.ai.
